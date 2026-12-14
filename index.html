@@ -1,15 +1,747 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="V-Cut Salon — Bangalore's most trusted salon chain. 15 branches, L'Oréal Professionnel partner. Book haircut, colour, hair spa, facial & bridal makeup online." />
-    <title>V-Cut Salon — Bangalore's Trusted Salon Chain</title>
-    <script type="module" crossorigin src="/assets/index-CHxrhQCM.js"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>V-Cut Salon — Bangalore's Trusted Salon Chain</title>
+<meta name="description" content="V-Cut Salon — Bangalore's most trusted salon chain. 15 branches, L'Oréal Professionnel partner. Haircut, colour, hair spa, facial & bridal makeup." />
+<meta name="theme-color" content="#0E0C0C" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F7F4F0; --bg2: #EFEAE4; --card: #FFFFFF; --ink: #161313; --ink2: #5E5752; --line: #E2DBD3;
+    --red: #C8102E; --red2: #A50D25; --redsoft: #F8E3E6; --gold: #B8925A;
+    --dark: #0E0C0C; --dark2: #1A1616; --darkink: #F4EFEA; --darkink2: #A39A93;
+    --r: 22px; --rs: 14px;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter Tight', -apple-system, 'Segoe UI', Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(20,10,10,.04), 0 12px 32px -12px rgba(20,10,10,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E0C0C; --bg2: #161212; --card: #1B1717; --ink: #F4EFEA; --ink2: #A39A93; --line: #2C2626;
+      --red: #F0334E; --red2: #FF5A70; --redsoft: rgba(240,51,78,.14); --gold: #D4AE74;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E0C0C; --bg2: #161212; --card: #1B1717; --ink: #F4EFEA; --ink2: #A39A93; --line: #2C2626;
+    --red: #F0334E; --red2: #FF5A70; --redsoft: rgba(240,51,78,.14); --gold: #D4AE74;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.7);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.55; transition: background .3s, color .3s; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+  .serif { font-family: var(--serif); font-weight: 400; }
+  em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--red); }
+
+  /* NAV */
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, box-shadow .3s, padding .3s; padding: 18px 0; }
+  .nav.scrolled { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); box-shadow: 0 1px 0 var(--line); padding: 10px 0; }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; font-size: 19px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--red); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 22px; }
+  .nav-links { display: none; gap: 28px; margin-left: auto; font-size: 14.5px; font-weight: 500; color: var(--ink2); }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  @media (min-width: 900px) { .nav-links { display: flex; } .nav-cta { margin-left: 8px; } }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); display: grid; place-items: center; }
+  .icon-btn:hover { background: var(--bg2); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14.5px; border: 1px solid transparent; transition: transform .2s, background .2s, box-shadow .2s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--red) 70%, transparent); }
+  .btn-red:hover { background: var(--red2); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: color-mix(in srgb, var(--card) 60%, transparent); }
+  .btn-ghost:hover { background: var(--card); }
+  .btn-sm { padding: 9px 16px; font-size: 13.5px; }
+  .hide-sm { display: none; } @media (min-width: 560px) { .hide-sm { display: inline-flex; } }
+
+  /* HERO */
+  .hero { position: relative; padding: 130px 0 60px; overflow: hidden; }
+  .hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 980px) { .hero { padding: 150px 0 90px; } .hero-grid { grid-template-columns: 1.15fr .85fr; } }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 500; color: var(--ink2); box-shadow: var(--shadow); }
+  .pill b { background: var(--redsoft); color: var(--red); padding: 3px 9px; border-radius: 999px; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(46px, 8.4vw, 104px); line-height: .95; letter-spacing: -.035em; font-weight: 600; margin: 24px 0 22px; }
+  .hero h1 em { font-size: 1.08em; letter-spacing: -.01em; }
+  .hero p.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink2); max-width: 520px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 48px; max-width: 520px; }
+  .hero-stats div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .hero-stats strong { display: block; font-family: var(--serif); font-size: clamp(34px, 4.5vw, 48px); line-height: 1; font-weight: 400; }
+  .hero-stats span { font-size: 13px; color: var(--ink2); }
+
+  .hero-visual { position: relative; aspect-ratio: 4/5; max-width: 480px; width: 100%; justify-self: center; }
+  .hv-main { position: absolute; inset: 0; border-radius: 200px 200px var(--r) var(--r); overflow: hidden;
+    background: radial-gradient(120% 80% at 30% 15%, #E8304B 0%, #B30E27 40%, #4A0710 100%); box-shadow: var(--shadow); }
+  .hv-main::before { content: ""; position: absolute; inset: 0; background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.06) 0 2px, transparent 2px 22px); mix-blend-mode: overlay; }
+  .hv-scissors { position: absolute; inset: 0; display: grid; place-items: center; }
+  .hv-scissors svg { width: 62%; opacity: .95; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 20px 30px rgba(0,0,0,.35)); }
+  .hv-word { position: absolute; left: 24px; bottom: 22px; color: #fff; font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); line-height: .9; font-style: italic; }
+  .hv-card { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: var(--rs); box-shadow: var(--shadow); padding: 12px 16px; font-size: 13px; display: flex; gap: 10px; align-items: center; }
+  .hv-card .dot { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: var(--redsoft); }
+  .hv-card b { display: block; font-size: 14px; }
+  .hv-card small { color: var(--ink2); }
+  .hv-1 { top: 14%; left: -6%; animation: float 7s ease-in-out infinite; }
+  .hv-2 { bottom: 40%; right: -6%; animation: float 8s ease-in-out -2s infinite; }
+  @media (max-width: 560px) { .hv-1 { left: 2%; } .hv-2 { right: 2%; } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* MARQUEE */
+  .marquee { background: var(--dark); color: var(--darkink); overflow: hidden; padding: 18px 0; border-block: 1px solid #000; }
+  .marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 38s linear infinite; font-family: var(--serif); font-size: clamp(22px, 3vw, 32px); font-style: italic; }
+  .marquee-track span { display: flex; align-items: center; gap: 48px; white-space: nowrap; }
+  .marquee-track span::after { content: "✦"; color: var(--red); font-style: normal; font-size: .6em; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 90px 0; }
+  @media (min-width: 900px) { section { padding: 120px 0; } }
+  .eyebrow { font-size: 12.5px; text-transform: uppercase; letter-spacing: .16em; font-weight: 600; color: var(--red); display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
+  .sec-head { display: grid; gap: 18px; margin-bottom: 48px; }
+  @media (min-width: 900px) { .sec-head.split { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .sec-title { font-size: clamp(36px, 5.4vw, 64px); line-height: 1; letter-spacing: -.03em; font-weight: 600; }
+  .sec-sub { color: var(--ink2); font-size: 17px; max-width: 520px; }
+
+  /* SERVICES */
+  .svc-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
+  .svc { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 230px; transition: transform .3s, box-shadow .3s, border-color .3s; overflow: hidden; }
+  .svc:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+  .svc-ic { width: 52px; height: 52px; border-radius: 16px; background: var(--bg2); display: grid; place-items: center; font-size: 24px; transition: background .3s, transform .3s; }
+  .svc:hover .svc-ic { background: var(--redsoft); transform: rotate(-6deg); }
+  .svc h3 { font-size: 21px; letter-spacing: -.015em; font-weight: 600; margin-top: 6px; }
+  .svc p { color: var(--ink2); font-size: 14.5px; flex: 1; }
+  .svc .price { font-size: 13.5px; font-weight: 600; color: var(--red); padding-top: 14px; border-top: 1px dashed var(--line); }
+  .svc.feature { background: var(--dark); color: var(--darkink); border-color: var(--dark); }
+  .svc.feature p { color: var(--darkink2); }
+  .svc.feature .svc-ic { background: rgba(255,255,255,.08); }
+  .svc.feature .price { border-color: #3a3232; color: #FF6B80; }
+
+  /* MENU */
+  .menu { background: var(--bg2); }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 28px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex-shrink: 0; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink2); font-weight: 500; font-size: 14px; transition: all .2s; }
+  .tab:hover { color: var(--ink); }
+  .tab.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .menu-list { display: grid; gap: 0 48px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 24px; }
+  @media (min-width: 860px) { .menu-list { grid-template-columns: 1fr 1fr; padding: 12px 36px; } }
+  .mi { display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); animation: fadeUp .4s both; }
+  .mi .nm { font-weight: 500; font-size: 15.5px; }
+  .mi .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+  .mi .lead { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); min-width: 16px; }
+  .mi .pr { font-family: var(--serif); font-size: 22px; white-space: nowrap; }
+  .menu-note { margin-top: 18px; font-size: 13px; color: var(--ink2); text-align: center; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* LOREAL / WHY */
+  .why-grid { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .why-grid { grid-template-columns: 1.1fr 1fr; } }
+  .loreal { position: relative; border-radius: var(--r); padding: 40px 32px; background: var(--dark); color: var(--darkink); overflow: hidden; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .loreal::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(200,16,46,.55), transparent 65%); }
+  .loreal::after { content: "L'Oréal"; position: absolute; top: 28px; left: 32px; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--gold); }
+  .loreal h3 { position: relative; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.025em; font-weight: 600; max-width: 460px; }
+  .loreal p { position: relative; color: var(--darkink2); margin-top: 14px; max-width: 440px; }
+  .loreal .brands { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .loreal .brands span { font-size: 12.5px; border: 1px solid #3a3232; border-radius: 999px; padding: 6px 12px; color: var(--darkink); }
+  .why-list { display: grid; gap: 14px; }
+  .why { display: flex; gap: 18px; padding: 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); align-items: flex-start; }
+  .why .n { font-family: var(--serif); font-size: 34px; line-height: 1; color: var(--red); min-width: 40px; }
+  .why h4 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .why p { color: var(--ink2); font-size: 14.5px; margin-top: 4px; }
+
+  /* BRANCHES */
+  .br-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .seg { display: inline-flex; background: var(--bg2); border-radius: 999px; padding: 4px; border: 1px solid var(--line); }
+  .seg button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--ink2); }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .search { flex: 1; min-width: 200px; max-width: 320px; position: relative; }
+  .search input { width: 100%; padding: 11px 16px 11px 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14.5px; }
+  .search input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+  .search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink2); }
+  .br-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .br-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .br-grid { grid-template-columns: repeat(3, 1fr); } }
+  .br { background: var(--card); border: 1px solid var(--line); border-radius: var(--rs); padding: 20px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .2s; animation: fadeUp .35s both; }
+  .br:hover { border-color: var(--red); transform: translateY(-2px); }
+  .br-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .br h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.01em; }
+  .br .area { font-size: 13.5px; color: var(--ink2); }
+  .chip { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.unisex { background: var(--redsoft); color: var(--red); }
+  .chip.mens { background: var(--bg2); color: var(--ink); border: 1px solid var(--line); }
+  .br-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink2); }
+  .br-actions { display: flex; gap: 8px; margin-top: 4px; }
+  .br-actions a { flex: 1; text-align: center; font-size: 13.5px; font-weight: 600; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); }
+  .br-actions a:hover { background: var(--bg2); }
+  .br-actions a.dir { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .br-actions a.dir:hover { opacity: .88; }
+  .empty { grid-column: 1/-1; text-align: center; padding: 40px; color: var(--ink2); }
+
+  /* BOOK */
+  .book { background: var(--dark); color: var(--darkink); }
+  .book .sec-sub { color: var(--darkink2); }
+  .book-grid { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .book-grid { grid-template-columns: .9fr 1.1fr; align-items: start; } }
+  .contact-list { display: grid; gap: 12px; margin-top: 32px; }
+  .contact-list a, .contact-list div { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid #2e2828; border-radius: var(--rs); transition: background .2s; }
+  .contact-list a:hover { background: #1a1616; }
+  .contact-list .ci { width: 40px; height: 40px; border-radius: 12px; background: #221c1c; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .contact-list small { display: block; color: var(--darkink2); font-size: 12.5px; }
+  .contact-list b { font-weight: 600; font-size: 15px; word-break: break-word; }
+  form.bf { background: #F7F4F0; color: #161313; border-radius: var(--r); padding: 28px; display: grid; gap: 16px; }
+  @media (min-width: 600px) { form.bf { padding: 36px; grid-template-columns: 1fr 1fr; } form.bf .full { grid-column: 1/-1; } }
+  .bf h3 { font-size: 26px; letter-spacing: -.02em; font-weight: 600; }
+  .bf label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: #5E5752; }
+  .bf input, .bf select, .bf textarea { width: 100%; font: inherit; font-size: 15px; color: #161313; background: #fff; border: 1px solid #E2DBD3; border-radius: 12px; padding: 12px 14px; }
+  .bf input:focus, .bf select:focus, .bf textarea:focus { outline: 2px solid #C8102E; outline-offset: 1px; border-color: transparent; }
+  .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .slot { border: 1px solid #E2DBD3; background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13.5px; color: #161313; }
+  .slot.on { background: #C8102E; color: #fff; border-color: #C8102E; }
+  .bf .btn { justify-content: center; width: 100%; padding: 15px; font-size: 15.5px; }
+  .bf .fine { font-size: 12.5px; color: #5E5752; text-align: center; }
+  .err { color: #C8102E; font-size: 13px; min-height: 1em; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: var(--darkink2); padding: 0 0 36px; overflow: hidden; }
+  html, body { overflow-x: clip; }
+  .foot-big { font-family: var(--serif); font-style: italic; color: var(--darkink); font-size: clamp(64px, 17vw, 220px); line-height: .85; letter-spacing: -.03em; padding: 40px 0 30px; border-top: 1px solid #2a2424; white-space: nowrap; overflow: hidden; }
+  .foot-big span { color: var(--red); }
+  .foot-row { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 13.5px; }
+  .foot-row nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  .foot-row a:hover { color: var(--darkink); }
+
+  /* FLOAT WHATSAPP */
+  .wa { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px -6px rgba(37,211,102,.6); transition: transform .2s; }
+  .wa:hover { transform: scale(1.08); }
+
+  /* ===== MOTION LAYER ===== */
+  #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--red), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* Aurora behind hero */
+  .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(80px); opacity: .55; pointer-events: none; }
+  .hero::before { width: 520px; height: 520px; right: -120px; top: -80px; background: radial-gradient(circle, color-mix(in srgb, var(--red) 55%, transparent), transparent 70%); animation: drift1 18s ease-in-out infinite alternate; }
+  .hero::after { width: 420px; height: 420px; left: -160px; bottom: -120px; background: radial-gradient(circle, color-mix(in srgb, var(--gold) 50%, transparent), transparent 70%); animation: drift2 22s ease-in-out infinite alternate; }
+  .hero { isolation: isolate; }
+  @keyframes drift1 { to { transform: translate(-140px, 120px) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(160px, -100px) scale(1.2); } }
+
+  /* Word-split headline reveal */
+  [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  [data-split] .w > span { display: inline-block; transform: translateY(110%) rotate(6deg); transform-origin: 0 100%; transition: transform 1s cubic-bezier(.16,1,.3,1); }
+  [data-split].in .w > span { transform: none; }
+
+  /* Snipping scissors */
+  .blade { transform-box: view-box; transform-origin: 100px 88px; }
+  .blade-a { animation: snipA 2.4s cubic-bezier(.6,0,.3,1) infinite; }
+  .blade-b { animation: snipB 2.4s cubic-bezier(.6,0,.3,1) infinite; }
+  @keyframes snipA { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(11deg); } }
+  @keyframes snipB { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(-11deg); } }
+  .hv-main { transition: transform .5s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+  .hv-shine { position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx,50%) var(--my,30%), rgba(255,255,255,.22), transparent 45%); pointer-events: none; }
+
+  /* Card tilt + spotlight */
+  .svc { --mx: 50%; --my: 50%; transform-style: preserve-3d; }
+  .svc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--red) 14%, transparent), transparent 60%); }
+  .svc:hover::after { opacity: 1; }
+  .svc.feature::after { background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255,90,112,.22), transparent 60%); }
+  .svc .svc-ic, .svc h3 { transform: translateZ(30px); }
+
+  /* Sliding tab indicator */
+  .tabs { position: relative; }
+  .tab { position: relative; z-index: 1; background: var(--card); }
+  .tab.on { background: transparent; border-color: transparent; }
+  .tab-ind { position: absolute; top: 0; left: 0; height: 100%; max-height: 42px; border-radius: 999px; background: var(--ink); transition: transform .45s cubic-bezier(.16,1,.3,1), width .45s cubic-bezier(.16,1,.3,1); z-index: 0; }
+
+  /* Marquee driven by JS (scroll-velocity aware) */
+  .marquee-track { animation: none; will-change: transform; }
+
+  /* Cursor follower (fine pointers only) */
+  .cursor { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%;
+    border: 1.5px solid var(--red); transition: width .3s, height .3s, margin .3s, background .3s, opacity .3s; opacity: 0; mix-blend-mode: normal; }
+  .cursor.on { opacity: 1; }
+  .cursor.big { width: 72px; height: 72px; margin: -36px 0 0 -36px; background: color-mix(in srgb, var(--red) 14%, transparent); border-color: transparent; }
+  .cursor-dot { position: fixed; left: 0; top: 0; z-index: 101; pointer-events: none; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--red); opacity: 0; transition: opacity .3s; }
+  .cursor-dot.on { opacity: 1; }
+  @media (pointer: coarse) { .cursor, .cursor-dot { display: none; } }
+
+  /* Magnetic buttons */
+  .mag { transition: transform .35s cubic-bezier(.2,.7,.2,1), background .2s, box-shadow .2s; }
+
+  /* Pulse ring on WhatsApp */
+  .wa::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: ring 2.4s ease-out infinite; }
+  @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.7); opacity: 0; } }
+
+  /* Booking success pop */
+  .slot { transition: transform .2s, background .2s, color .2s; }
+  .slot.on { animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { 50% { transform: scale(1.12); } }
+
+  /* Why list rows slide in from the right */
+  .why.rv { transform: translateX(40px); }
+  .why.rv.in { transform: none; }
+  .why { transition: border-color .3s, transform .3s; }
+  .why:hover { border-color: var(--red); }
+
+  /* Reveal */
+  .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after, .rv { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; } .cursor, .cursor-dot, #progress { display: none; } }
+</style>
+</head>
+<body>
+<div id="progress"></div><div class="cursor"></div><div class="cursor-dot"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="V-Cut Salon home"><span class="brand-mark">V</span>V-Cut</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#menu">Price menu</a>
+      <a href="#why">Why V-Cut</a>
+      <a href="#branches">Branches</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="tel:+919836577807" class="btn btn-ghost btn-sm hide-sm">Call us</a>
+      <a href="#book" class="btn btn-red btn-sm mag">Book now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill rv"><b>L'Oréal</b> Authorised Professionnel Partner</span>
+        <h1 data-split>Look sharp.<br>Feel <em>beautiful.</em></h1>
+        <p class="lead rv">Premium hair, skin &amp; beauty for men and women — at 15 V-Cut branches across Bangalore. Walk in, or book your slot in a minute.</p>
+        <div class="hero-ctas rv">
+          <a href="#book" class="btn btn-red mag">Book an appointment
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#menu" class="btn btn-ghost">View price menu</a>
+        </div>
+        <div class="hero-stats rv">
+          <div><strong data-count="15">15</strong><span>Branches in Bangalore</span></div>
+          <div><strong data-count="8" data-suffix="+">8+</strong><span>Years of excellence</span></div>
+          <div><strong data-count="30" data-suffix="+">30+</strong><span>Services, one roof</span></div>
+        </div>
+      </div>
+      <div class="hero-visual rv" aria-hidden="true">
+        <div class="hv-main">
+          <div class="hv-scissors">
+            <svg viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">
+              <g class="blade blade-a"><circle cx="58" cy="150" r="24"/><path d="M74 132 L138 30"/></g>
+              <g class="blade blade-b"><circle cx="142" cy="150" r="24"/><path d="M126 132 L62 30"/></g>
+              <circle cx="100" cy="88" r="4" fill="#fff"/>
+            </svg>
+          </div>
+          <div class="hv-shine"></div>
+          <div class="hv-word">Made in<br>Bangalore</div>
+        </div>
+        <div class="hv-card hv-1"><span class="dot">✂️</span><span><b>Expert stylists</b><small>Certified at every branch</small></span></div>
+        <div class="hv-card hv-2"><span class="dot">💬</span><span><b>WhatsApp booking</b><small>Instant confirmation</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <span class="eyebrow rv">What we do</span>
+          <h2 class="sec-title" data-split style="margin-top:14px">Everything you need,<br><em>under one roof.</em></h2>
+        </div>
+        <p class="sec-sub rv">From precision cuts to luxury spa treatments — every service is done with L'Oréal Professionnel products by trained stylists.</p>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <span class="eyebrow rv">Price menu</span>
+          <h2 class="sec-title" data-split style="margin-top:14px">Honest prices.<br><em>No surprises.</em></h2>
+        </div>
+        <p class="sec-sub rv">All prices inclusive. Treatments like keratin and colour may vary with hair length — your stylist will confirm before starting.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="menu-list" id="menuList"></div>
+      <p class="menu-note">Prices subject to change · Contact your nearest branch for current offers</p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow rv">Why V-Cut</span>
+        <h2 class="sec-title" data-split>Bangalore's most <em>trusted</em> salon chain.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="loreal rv">
+          <h3>World-class products in every single treatment.</h3>
+          <p>We exclusively use L'Oréal Professionnel across all 15 branches, alongside trusted names for colour, skin and nails.</p>
+          <div class="brands"><span>L'Oréal INOA</span><span>Schwarzkopf</span><span>GK Hair</span><span>O3+</span><span>VLCC</span><span>Lotus</span><span>Shahnaz Husain</span></div>
+        </div>
+        <div class="why-list">
+          <div class="why rv"><span class="n">01</span><div><h4>Certified, experienced stylists</h4><p>Trained teams at every branch who cut for your face shape, not a template.</p></div></div>
+          <div class="why rv"><span class="n">02</span><div><h4>Modern, hygienic ambience</h4><p>Clean stations, sanitised tools and a comfortable space to unwind.</p></div></div>
+          <div class="why rv"><span class="n">03</span><div><h4>Men's &amp; Unisex branches</h4><p>Dedicated men's grooming salons and full-service unisex studios.</p></div></div>
+          <div class="why rv"><span class="n">04</span><div><h4>Walk-ins welcome</h4><p>Open 8 AM – 9:30 PM (men's) and 9 AM – 9 PM (unisex), every day.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="branches" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div>
+          <span class="eyebrow rv">Find us</span>
+          <h2 class="sec-title" data-split style="margin-top:14px">15 branches.<br><em>One near you.</em></h2>
+        </div>
+        <p class="sec-sub rv">Tap <b>Directions</b> to open Google Maps navigation to any branch.</p>
+      </div>
+      <div class="br-tools">
+        <div class="seg" id="seg">
+          <button data-f="all" class="on">All</button>
+          <button data-f="unisex">Unisex</button>
+          <button data-f="mens">Men's</button>
+        </div>
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="brSearch" type="search" placeholder="Search area, e.g. HSR" aria-label="Search branches" />
+        </label>
+      </div>
+      <div class="br-grid" id="brGrid"></div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <span class="eyebrow">Book</span>
+        <h2 class="sec-title" data-split style="margin-top:14px">Ready for your <em>next look?</em></h2>
+        <p class="sec-sub" style="margin-top:16px">Pick a branch, service and time. We'll open WhatsApp with your request ready to send — our team confirms right away.</p>
+        <div class="contact-list">
+          <a href="tel:+919836577807"><span class="ci">📞</span><span><small>Call (all branches)</small><b>+91 98365 77807</b></span></a>
+          <a href="tel:+919790906435"><span class="ci">📞</span><span><small>Kudlu Road / Harlur</small><b>+91 97909 06435</b></span></a>
+          <a href="mailto:vcutsalonindia@gmail.com"><span class="ci">✉️</span><span><small>Email</small><b>vcutsalonindia@gmail.com</b></span></a>
+          <a href="https://www.instagram.com/v_cut_unisex_salon" target="_blank" rel="noopener"><span class="ci">📷</span><span><small>Instagram</small><b>@v_cut_unisex_salon</b></span></a>
+        </div>
+      </div>
+
+      <form class="bf" id="bookForm" novalidate>
+        <h3 class="full">Book your appointment</h3>
+        <label>Your name<input name="name" required autocomplete="name" placeholder="Full name" /></label>
+        <label>Phone<input name="phone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile" /></label>
+        <label class="full">Branch<select name="branch" id="fBranch" required></select></label>
+        <label class="full">Service<select name="service" id="fService" required></select></label>
+        <label>Date<input name="date" id="fDate" type="date" required /></label>
+        <label>Guests<select name="guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+        <div class="full"><label style="margin-bottom:8px">Preferred time</label><div class="slots" id="slots"></div></div>
+        <div class="full err" id="err" role="alert"></div>
+        <div class="full"><button type="submit" class="btn btn-red">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+          Request on WhatsApp</button></div>
+        <p class="full fine">No payment needed · Walk-ins also welcome</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">V-Cut<span>.</span></div>
+    <div class="foot-row">
+      <span>© 2025 V-Cut Salon · 15 Branches Across Bangalore</span>
+      <nav>
+        <a href="#services">Services</a><a href="#menu">Prices</a><a href="#branches">Branches</a>
+        <a href="https://www.instagram.com/v_cut_unisex_salon" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/919836577807" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg>
+</a>
+
+<script>
+const BRANCHES = [
+  {name:"DLF Akshayanagar",type:"unisex",lat:12.8731,lng:77.6101,phone:"9836577807",area:"Akshayanagar"},
+  {name:"Hulimavu 1",type:"mens",lat:12.8813,lng:77.6074,phone:"9836577807",area:"Hulimavu"},
+  {name:"Hulimavu 2",type:"mens",lat:12.882,lng:77.608,phone:"9836577807",area:"Hulimavu"},
+  {name:"Arekere",type:"mens",lat:12.8931,lng:77.6145,phone:"9836577807",area:"Arekere"},
+  {name:"Vijay Bank Layout",type:"mens",lat:12.8876,lng:77.6132,phone:"9836577807",area:"Vijay Bank Layout"},
+  {name:"JP Nagar",type:"mens",lat:12.9009,lng:77.5889,phone:"9836577807",area:"JP Nagar"},
+  {name:"Banashankari",type:"mens",lat:12.9542,lng:77.5765,phone:"9836577807",area:"Banashankari"},
+  {name:"Yelahanka 1",type:"mens",lat:13.1004,lng:77.5963,phone:"9836577807",area:"Yelahanka"},
+  {name:"Yelahanka 2",type:"mens",lat:13.1012,lng:77.5971,phone:"9836577807",area:"Yelahanka"},
+  {name:"Kudlu Road / Harlur",type:"mens",lat:12.8978,lng:77.6467,phone:"9790906435",area:"Harlur"},
+  {name:"Marathahalli",type:"mens",lat:12.9591,lng:77.6974,phone:"9836577807",area:"Marathahalli"},
+  {name:"Hulimavu Unisex",type:"unisex",lat:12.8815,lng:77.6076,phone:"9836577807",area:"Hulimavu"},
+  {name:"DLF Unisex",type:"unisex",lat:12.8729,lng:77.6099,phone:"9836577807",area:"DLF"},
+  {name:"HSR Layout Unisex",type:"unisex",lat:12.9116,lng:77.6389,phone:"9836577807",area:"HSR Layout"},
+  {name:"Jayanagar Unisex",type:"unisex",lat:12.9258,lng:77.5832,phone:"9836577807",area:"Jayanagar"}
+];
+const MENU = [
+  {name:"Basic Haircut (Ladies)",cat:"hair",price:400,g:"ladies"},{name:"Advanced Haircut (Ladies)",cat:"hair",price:700,g:"ladies"},
+  {name:"Basic Haircut (Gents)",cat:"hair",price:150,g:"gents"},{name:"Advanced Haircut (Gents)",cat:"hair",price:250,g:"gents"},
+  {name:"Baby Haircut",cat:"hair",price:200},{name:"Keratin Treatment (GK)",cat:"hair",price:3499},
+  {name:"Botox Treatment",cat:"hair",price:3999},{name:"Nano Plastia",cat:"hair",price:3999},{name:"Smoothening",cat:"hair",price:2599},
+  {name:"Root Touch-up",cat:"colour",price:1200},{name:"Global Colour (Short)",cat:"colour",price:2500,g:"ladies"},
+  {name:"Highlights (per strip)",cat:"colour",price:3000,g:"ladies"},{name:"Balayage",cat:"colour",price:2999,g:"ladies"},
+  {name:"Beard Colour",cat:"colour",price:500,g:"gents"},
+  {name:"L'Oréal Deep Nourishing Spa",cat:"spa",price:1200},{name:"Keratine Restore Hair Spa",cat:"spa",price:1500},{name:"Anti-Dandruff Spa",cat:"spa",price:1500},
+  {name:"Korean Glass Skin Facial",cat:"skin",price:1000},{name:"VLCC Gold Facial",cat:"skin",price:1100},{name:"O3+ Facial",cat:"skin",price:1500},
+  {name:"Rica Waxing (Full Body)",cat:"skin",price:2500,g:"ladies"},{name:"Threading (Full Face)",cat:"skin",price:250,g:"ladies"},
+  {name:"Manicure",cat:"nails",price:150},{name:"Pedicure",cat:"nails",price:200},
+  {name:"Men's Haircut",cat:"mens",price:100,g:"gents"},{name:"Shaving / Trimming",cat:"mens",price:50,g:"gents"},
+  {name:"Head Massage",cat:"mens",price:150,g:"gents"},{name:"Combo Basic (Cut + Shave)",cat:"mens",price:400,g:"gents"},
+  {name:"Party Makeup",cat:"bridal",price:2500,g:"ladies"},{name:"Bridal Makeup",cat:"bridal",price:10000,g:"ladies"}
+];
+const SERVICES = [
+  {ic:"✂️",name:"Haircut & Styling",desc:"Precision cuts tailored to your face shape by expert stylists.",price:"Ladies from ₹400 · Gents from ₹150"},
+  {ic:"🎨",name:"Hair Colouring",desc:"Global colour, highlights and balayage using INOA, Masirel & Schwarzkopf.",price:"From ₹350"},
+  {ic:"💆",name:"Hair Spa",desc:"L'Oréal deep nourishing, keratine restore & anti-dandruff spa.",price:"Ladies from ₹1,200 · Gents from ₹700",feature:true},
+  {ic:"🌊",name:"Keratin & Smoothening",desc:"GK Keratin, Botox, Nano Plastia & Smoothening. S/M/L pricing.",price:"From ₹2,599"},
+  {ic:"✨",name:"Facials",desc:"20+ facial options — Korean Glass Skin, VLCC, Lotus, O3+, Shahnaz & more.",price:"From ₹700"},
+  {ic:"🌿",name:"Waxing & Threading",desc:"Rica, Rica Premium & Brazilian waxing. Threading from ₹30.",price:"Waxing from ₹50"},
+  {ic:"💅",name:"Manicure & Pedicure",desc:"Sea Blue, Aroma Magic, Raaga, Lotus Rose, Bombini & more.",price:"Mani from ₹150 · Pedi from ₹200"},
+  {ic:"👰",name:"Bridal Makeup",desc:"Eye, day, party, evening & full bridal makeup packages.",price:"From ₹700 · Bridal ₹10,000+",feature:true},
+  {ic:"💈",name:"Men's Grooming",desc:"Haircut ₹100, shaving ₹50, head massage ₹150 — combos available.",price:"Combo from ₹400"}
+];
+const CATS = [["all","All"],["hair","Hair"],["colour","Colour"],["spa","Hair Spa"],["skin","Skin & Wax"],["nails","Nails"],["mens","Men's"],["bridal","Bridal"]];
+const SLOTS = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM"];
+const $ = s => document.querySelector(s);
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Theme
+(function(){
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("vcut-theme"); if (t) root.dataset.theme = t; } catch(e){}
+  $("#themeBtn").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("vcut-theme", root.dataset.theme); } catch(e){}
+  };
+})();
+
+// Nav scroll state
+const nav = $("#nav");
+const onScroll = () => nav.classList.toggle("scrolled", scrollY > 20);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// Marquee
+const words = ["Haircut & Styling","Hair Colouring","Keratin","Hair Spa","Korean Glass Skin Facial","Bridal Makeup","Men's Grooming","Manicure & Pedicure"];
+$("#marquee").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
+
+// Services
+$("#svcGrid").innerHTML = SERVICES.map(s => `
+  <article class="svc rv ${s.feature ? "feature" : ""}">
+    <div class="svc-ic">${s.ic}</div>
+    <h3>${s.name}</h3><p>${s.desc}</p><div class="price">${s.price}</div>
+  </article>`).join("");
+
+// Menu
+let cat = "all";
+function renderTabs(){
+  $("#tabs").innerHTML = CATS.map(([k,l]) => `<button class="tab ${k===cat?"on":""}" role="tab" aria-selected="${k===cat}" data-k="${k}">${l}</button>`).join("");
+}
+function renderMenu(){
+  const items = MENU.filter(m => cat === "all" || m.cat === cat);
+  $("#menuList").innerHTML = items.map((m,i) => `
+    <div class="mi" style="animation-delay:${Math.min(i,12)*25}ms">
+      <span class="nm">${m.name}${m.g ? `<span class="tag">${m.g}</span>` : ""}</span>
+      <span class="lead"></span><span class="pr">${inr(m.price)}</span>
+    </div>`).join("");
+}
+$("#tabs").onclick = e => { const b = e.target.closest(".tab"); if (!b) return; cat = b.dataset.k;
+  document.querySelectorAll("#tabs .tab").forEach(t => { const on = t === b; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
+  moveInd(); renderMenu(); };
+renderTabs(); renderMenu();
+
+// Branches
+let bf = "all", bq = "";
+function renderBranches(){
+  const q = bq.trim().toLowerCase();
+  const list = BRANCHES.filter(b => (bf === "all" || b.type === bf) && (!q || (b.name + " " + b.area).toLowerCase().includes(q)));
+  $("#brGrid").innerHTML = list.length ? list.map(b => `
+    <div class="br">
+      <div class="br-top">
+        <div><h4>V-Cut ${b.name}</h4><div class="area">${b.area}, Bangalore</div></div>
+        <span class="chip ${b.type}">${b.type === "unisex" ? "Unisex" : "Men's"}</span>
+      </div>
+      <div class="br-meta"><span>🕘 ${b.type === "unisex" ? "9 AM – 9 PM" : "8 AM – 9:30 PM"}</span><span>📞 +91 ${b.phone.slice(0,5)} ${b.phone.slice(5)}</span></div>
+      <div class="br-actions">
+        <a href="tel:+91${b.phone}">Call</a>
+        <a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}" target="_blank" rel="noopener">Directions ↗</a>
+      </div>
+    </div>`).join("") : `<div class="empty">No branch matches “${esc(bq)}”. Try another area.</div>`;
+}
+$("#seg").onclick = e => { const b = e.target.closest("button"); if (!b) return; bf = b.dataset.f; document.querySelectorAll("#seg button").forEach(x => x.classList.toggle("on", x === b)); renderBranches(); };
+$("#brSearch").oninput = e => { bq = e.target.value; renderBranches(); };
+renderBranches();
+
+// Booking form
+$("#fBranch").innerHTML = `<option value="">Choose a branch</option>` + BRANCHES.map(b => `<option>V-Cut ${b.name} (${b.type === "unisex" ? "Unisex" : "Men's"})</option>`).join("");
+$("#fService").innerHTML = `<option value="">Choose a service</option>` + CATS.slice(1).map(([k,l]) =>
+  `<optgroup label="${l}">` + MENU.filter(m => m.cat === k).map(m => `<option>${m.name} — ${inr(m.price)}</option>`).join("") + `</optgroup>`).join("");
+const today = new Date(); const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("#fDate").min = iso(today); $("#fDate").value = iso(today);
+let slot = "";
+$("#slots").innerHTML = SLOTS.map(s => `<button type="button" class="slot" data-s="${s}">${s}</button>`).join("");
+$("#slots").onclick = e => { const b = e.target.closest(".slot"); if (!b) return; slot = b.dataset.s; document.querySelectorAll(".slot").forEach(x => x.classList.toggle("on", x === b)); };
+$("#bookForm").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), err = $("#err");
+  const name = (f.get("name")||"").trim(), phone = (f.get("phone")||"").replace(/\D/g,"");
+  if (!name) return err.textContent = "Please enter your name.";
+  if (phone.length < 10) return err.textContent = "Please enter a valid 10-digit phone number.";
+  if (!f.get("branch")) return err.textContent = "Please choose a branch.";
+  if (!f.get("service")) return err.textContent = "Please choose a service.";
+  if (!slot) return err.textContent = "Please pick a preferred time.";
+  err.textContent = "";
+  const branch = BRANCHES.find(b => f.get("branch").startsWith("V-Cut " + b.name + " ("));
+  const msg = `Hi V-Cut! I'd like to book an appointment.\n\nName: ${name}\nPhone: ${phone}\nBranch: ${f.get("branch")}\nService: ${f.get("service")}\nDate: ${f.get("date")}\nTime: ${slot}\nGuests: ${f.get("guests")}`;
+  window.open(`https://wa.me/91${branch ? branch.phone : "9836577807"}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+};
+
+/* ================= MOTION ================= */
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(pointer: fine)").matches;
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// Split headings into words for a staggered mask reveal
+document.querySelectorAll("[data-split]").forEach(el => {
+  let i = 0;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(" "); return; }
+        const w = document.createElement("span"); w.className = "w";
+        const inner = document.createElement("span"); inner.textContent = part;
+        inner.style.transitionDelay = (i++ * 70) + "ms";
+        w.append(inner); frag.append(w);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+  });
+  walk(el);
+});
+
+// Count-up stats
+function countUp(el) {
+  const end = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1600;
+  const step = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+    el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  en.target.classList.add("in");
+  en.target.querySelectorAll("[data-count]").forEach(countUp);
+  io.unobserve(en.target);
+}), {threshold: .12, rootMargin: "0px 0px -40px 0px"});
+document.querySelectorAll(".rv, [data-split]").forEach((el,i) => { if (el.classList.contains("rv")) el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+
+// Sliding tab indicator
+const ind = document.createElement("span"); ind.className = "tab-ind";
+function moveInd() { const on = $("#tabs .tab.on"); if (!on) return; if (!ind.isConnected) $("#tabs").prepend(ind);
+  ind.style.width = on.offsetWidth + "px"; ind.style.height = on.offsetHeight + "px"; ind.style.transform = `translateX(${on.offsetLeft}px)`; }
+const _renderTabs = renderTabs; renderTabs = () => { _renderTabs(); moveInd(); };
+renderTabs(); addEventListener("resize", moveInd);
+document.fonts && document.fonts.ready.then(moveInd);
+
+if (!RM) {
+  // Scroll-driven loop: progress bar, velocity marquee, parallax
+  const prog = $("#progress"), track = $("#marquee"), hv = $(".hero-visual"), big = $(".foot-big");
+  let lastY = scrollY, vel = 0, mx = 0, dir = 1;
+  (function loop() {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const d = y - lastY; lastY = y;
+    if (d) dir = d > 0 ? 1 : -1;
+    vel = lerp(vel, Math.min(Math.abs(d), 60), .1);
+    const half = track.scrollWidth / 2;
+    mx -= (0.6 + vel * 0.35) * dir;
+    if (mx <= -half) mx += half; if (mx > 0) mx -= half;
+    track.style.transform = `translate3d(${mx}px,0,0) skewX(${-vel * 0.25 * dir}deg)`;
+    if (hv) hv.style.translate = innerWidth >= 980 ? `0 ${Math.min(y, 900) * 0.12}px` : "";
+    if (big) { const r = big.getBoundingClientRect(); big.style.translate = `${(r.top - innerHeight) * 0.15}px 0`; }
+    requestAnimationFrame(loop);
+  })();
+
+  if (FINE) {
+    // Cursor follower
+    const c = $(".cursor"), dot = $(".cursor-dot");
+    let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty;
+    addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; c.classList.add("on"); dot.classList.add("on");
+      dot.style.transform = `translate(${tx}px,${ty}px)`; });
+    document.addEventListener("mouseleave", () => { c.classList.remove("on"); dot.classList.remove("on"); });
+    (function cl() { cx = lerp(cx, tx, .18); cy = lerp(cy, ty, .18); c.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(cl); })();
+    document.addEventListener("mouseover", e => c.classList.toggle("big", !!e.target.closest("a, button, .svc, .br, select, input")));
+
+    // 3D tilt + spotlight on service cards
+    document.querySelectorAll(".svc").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", px * 100 + "%"); card.style.setProperty("--my", py * 100 + "%");
+        card.style.transform = `perspective(900px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 10}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => card.style.transform = "");
+    });
+
+    // Hero visual tilt + shine
+    const main = $(".hv-main"), heroV = $(".hero-visual");
+    heroV.addEventListener("mousemove", e => {
+      const r = heroV.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      main.style.transform = `perspective(1000px) rotateX(${(.5 - py) * 10}deg) rotateY(${(px - .5) * 12}deg)`;
+      main.style.setProperty("--mx", px * 100 + "%"); main.style.setProperty("--my", py * 100 + "%");
+    });
+    heroV.addEventListener("mouseleave", () => main.style.transform = "");
+
+    // Magnetic buttons
+    document.querySelectorAll(".mag, .wa").forEach(b => {
+      b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .4}px)`; });
+      b.addEventListener("mouseleave", () => b.style.transform = "");
+    });
+  }
+}
+</script>
+</body>
 </html>
